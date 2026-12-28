@@ -169,8 +169,8 @@ export function createApp(dbPool) {
       const price = Number(req.body?.price);
       const stock = Number.isInteger(Number(req.body?.stock)) ? Number(req.body.stock) : 10;
       const imageEmoji = typeof req.body?.imageEmoji === "string" && req.body.imageEmoji.trim()
-        ? req.body.imageEmoji.trim().slice(0, 8)
-        : "📦";
+        ? req.body.imageEmoji.trim().slice(0, 12)
+        : "BOX";
       const description = typeof req.body?.description === "string" ? req.body.description.trim() : "";
 
       if (name.length < 2 || Number.isNaN(price) || price <= 0 || description.length < 5) {

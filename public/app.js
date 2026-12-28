@@ -8,6 +8,20 @@ let activeCategory = "All";
 let authMode = "login";
 let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 
+const ICON_MAP = {
+  KB: "⌨️",
+  HD: "🎧",
+  PI: "🔌",
+  HUB: "🧩",
+  CAM: "📷",
+  STD: "💻",
+  BOX: "📦",
+};
+
+function renderIcon(code) {
+  return ICON_MAP[code] || code || "📦";
+}
+
 function escapeHtml(val) {
   return String(val || "")
     .replace(/&/g, "&amp;")
@@ -210,7 +224,7 @@ async function loadProducts() {
       .map(
         (p) => `
         <article class="product-card">
-          <div class="product-emoji">${escapeHtml(p.imageEmoji)}</div>
+          <div class="product-emoji">${escapeHtml(renderIcon(p.imageEmoji))}</div>
           <div class="product-meta">
             <span class="cat-tag">${escapeHtml(p.category)}</span>
             <span class="stock-tag">${p.stock} in stock</span>
@@ -368,7 +382,7 @@ function renderAdminProducts() {
     .map(
       (p) => `
       <div class="admin-prod-row">
-        <span><strong>${escapeHtml(p.imageEmoji)} ${escapeHtml(p.name)}</strong> — ₹${p.price.toLocaleString("en-IN")} (${p.stock} stock)</span>
+        <span><strong>${escapeHtml(renderIcon(p.imageEmoji))} ${escapeHtml(p.name)}</strong> — ₹${p.price.toLocaleString("en-IN")} (${p.stock} stock)</span>
         <button class="btn btn-danger btn-sm del-prod-btn" data-id="${p.id}" type="button">Delete</button>
       </div>
     `

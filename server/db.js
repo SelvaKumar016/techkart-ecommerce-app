@@ -22,7 +22,7 @@ const SEED_PRODUCTS = [
     category: "Peripherals",
     price: 3499,
     stock: 18,
-    image_emoji: "⌨️",
+    image_emoji: "KB",
     description: "Compact 75% hot-swappable mechanical keyboard with tactile switches and RGB backlight.",
   },
   {
@@ -30,7 +30,7 @@ const SEED_PRODUCTS = [
     category: "Audio",
     price: 4999,
     stock: 12,
-    image_emoji: "🎧",
+    image_emoji: "HD",
     description: "Over-ear Bluetooth headphones with active noise cancellation and 40-hour battery life.",
   },
   {
@@ -38,7 +38,7 @@ const SEED_PRODUCTS = [
     category: "Hardware",
     price: 7899,
     stock: 9,
-    image_emoji: "🔌",
+    image_emoji: "PI",
     description: "Complete IoT & AI prototyping bundle with Raspberry Pi 5 (8GB), cooling case, and power supply.",
   },
   {
@@ -46,7 +46,7 @@ const SEED_PRODUCTS = [
     category: "Accessories",
     price: 1899,
     stock: 25,
-    image_emoji: "🧩",
+    image_emoji: "HUB",
     description: "Aluminum hub with 4K HDMI, Gigabit Ethernet, USB 3.0 ports, SD card reader, and PD charging.",
   },
   {
@@ -54,7 +54,7 @@ const SEED_PRODUCTS = [
     category: "Peripherals",
     price: 2999,
     stock: 14,
-    image_emoji: "📷",
+    image_emoji: "CAM",
     description: "Auto-focus streaming webcam with dual noise-reducing microphones and privacy shutter.",
   },
   {
@@ -62,7 +62,7 @@ const SEED_PRODUCTS = [
     category: "Accessories",
     price: 1299,
     stock: 30,
-    image_emoji: "💻",
+    image_emoji: "STD",
     description: "Foldable aluminum laptop riser with adjustable height angles for comfortable coding sessions.",
   },
 ];
@@ -99,7 +99,7 @@ export async function initializeDatabase() {
       category VARCHAR(60) NOT NULL DEFAULT 'Accessories',
       price DECIMAL(10, 2) NOT NULL,
       stock INT NOT NULL DEFAULT 10,
-      image_emoji VARCHAR(16) DEFAULT '📦',
+      image_emoji VARCHAR(32) DEFAULT 'BOX',
       description TEXT NOT NULL,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
